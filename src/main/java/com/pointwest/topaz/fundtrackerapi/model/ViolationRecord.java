@@ -28,4 +28,7 @@ public class ViolationRecord {
     @Column(nullable = false)
     public LocalDateTime dateLogged;
 
+    @Column
+    public Double amountAssessed;
+
 }

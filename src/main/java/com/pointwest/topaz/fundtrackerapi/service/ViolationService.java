@@ -21,6 +21,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
 import java.math.BigDecimal;
+import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -34,6 +35,7 @@ public class ViolationService {
     private final ViolationTypeRepository violationTypeRepository;
     private final ViolationRecordMapper violationRecordMapper;
     private final ViolationTypeMapper violationTypeMapper;
+    private final Clock reportingClock;
 
     @Transactional
     public ViolationRecordResponse logViolation(CreateViolationRequest request) {
@@ -86,7 +88,8 @@ public class ViolationService {
         return ViolationRecord.builder()
                 .violator(violator)
                 .violationType(violationType)
-                .dateLogged(LocalDateTime.now())
+                .dateLogged(LocalDateTime.now(reportingClock))
+                .amountAssessed(violationType.getDefaultAmount())
                 .build();
     }
 

@@ -1,5 +1,6 @@
 package com.pointwest.topaz.fundtrackerapi.service;
 
+import com.pointwest.topaz.fundtrackerapi.dto.GeneratedWeeklyReport;
 import com.pointwest.topaz.fundtrackerapi.dto.PaymentSummaryRow;
 import com.pointwest.topaz.fundtrackerapi.dto.ViolationSummaryRow;
 import com.pointwest.topaz.fundtrackerapi.dto.WeeklyReportData;

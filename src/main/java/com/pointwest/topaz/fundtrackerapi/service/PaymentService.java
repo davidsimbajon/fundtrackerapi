@@ -18,6 +18,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.Clock;
 import java.util.List;
 
 @Service
@@ -26,6 +27,7 @@ public class PaymentService {
     private final PaymentRecordRepository paymentRecordRepository;
     private final TeamMemberRepository teamMemberRepository;
     private final PaymentRecordMapper paymentRecordMapper;
+    private final Clock reportingClock;
 
     @Transactional
     public PaymentRecordResponse logPayment(CreatePaymentRequest request) {
@@ -74,7 +76,7 @@ public class PaymentService {
     }
 
     private LocalDateTime getCurrentPaymentDate() {
-        return LocalDateTime.now();
+        return LocalDateTime.now(reportingClock);
     }
 
     private void validatePaymentDoesNotExceedBalance(double amountPaid, double outstandingBalance) {

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Weekly Fund Report</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 18mm 14mm;
+        }
+
+        body {
+            color: #202a35;
+            font-family: sans-serif;
+            font-size: 10pt;
+        }
+
+        h1 {
+            color: #163a5f;
+            font-size: 22pt;
+            margin-bottom: 4px;
+        }
+
+        h2 {
+            color: #163a5f;
+            font-size: 14pt;
+            margin-top: 24px;
+        }
+
+        .period, .muted {
+            color: #5b6773;
+        }
+
+        .totals {
+            border-spacing: 8px;
+            margin: 16px -8px;
+            width: 100%;
+        }
+
+        .totals td {
+            background: #edf3f8;
+            padding: 12px;
+            width: 50%;
+        }
+
+        .total-label {
+            color: #5b6773;
+            display: block;
+            font-size: 9pt;
+        }
+
+        .total-value {
+            color: #163a5f;
+            display: block;
+            font-size: 16pt;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        table.data {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        .data th, .data td {
+            border-bottom: 1px solid #d5dce2;
+            padding: 7px 6px;
+            text-align: left;
+        }
+
+        .data th {
+            background: #edf3f8;
+            color: #163a5f;
+        }
+
+        .number {
+            text-align: right !important;
+        }
+
+        .empty {
+            background: #f5f7f9;
+            color: #5b6773;
+            padding: 12px;
+        }
+
+        .section {
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body>
+<h1>Weekly Fund Report</h1>
+<p class="period">
+    Reporting period:
+    <span th:text="${#temporals.format(report.periodStart, 'EEE, dd MMM yyyy HH:mm')}">Monday</span>
+    to
+    <span th:text="${#temporals.format(report.periodEnd, 'EEE, dd MMM yyyy HH:mm')}">Friday</span>
+</p>
+
+<table class="totals">
+    <tr>
+        <td>
+            <span class="total-label">Violations</span>
+            <span class="total-value" th:text="${report.violationCount}">0</span>
+            <span th:text="${#numbers.formatDecimal(report.violationTotal, 1, 2)}">0.00</span>
+        </td>
+        <td>
+            <span class="total-label">Payments received</span>
+            <span class="total-value" th:text="${report.paymentCount}">0</span>
+            <span th:text="${#numbers.formatDecimal(report.paymentTotal, 1, 2)}">0.00</span>
+        </td>
+    </tr>
+</table>
+
+<p class="empty" th:if="${report.violationCount == 0 and report.paymentCount == 0}">
+    No violations or payments were recorded during this reporting period.
+</p>
+
+<div class="section">
+    <h2>Violations</h2>
+    <p class="empty" th:if="${report.violations.isEmpty()}">
+        No violations were recorded during this reporting period.
+    </p>
+    <table class="data" th:unless="${report.violations.isEmpty()}">
+        <thead>
+        <tr>
+            <th>Member</th>
+            <th>Pod</th>
+            <th>Violation type</th>
+            <th class="number">Count</th>
+            <th class="number">Assessed total</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="violation : ${report.violations}">
+            <td th:text="${violation.memberName}">Member</td>
+            <td th:text="${violation.pod}">Pod</td>
+            <td th:text="${violation.violationType}">Violation</td>
+            <td class="number" th:text="${violation.count}">0</td>
+            <td class="number"
+                th:text="${#numbers.formatDecimal(violation.totalAmount, 1, 2)}">0.00</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h2>Payments</h2>
+    <p class="empty" th:if="${report.payments.isEmpty()}">
+        No payments were recorded during this reporting period.
+    </p>
+    <table class="data" th:unless="${report.payments.isEmpty()}">
+        <thead>
+        <tr>
+            <th>Member</th>
+            <th>Pod</th>
+            <th>Payment method</th>
+            <th class="number">Count</th>
+            <th class="number">Paid total</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="payment : ${report.payments}">
+            <td th:text="${payment.memberName}">Member</td>
+            <td th:text="${payment.pod}">Pod</td>
+            <td th:text="${payment.modeOfPayment}">Mode</td>
+            <td class="number" th:text="${payment.count}">0</td>
+            <td class="number" th:text="${#numbers.formatDecimal(payment.totalAmount, 1, 2)}">0.00</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,5 +1,6 @@
 package com.pointwest.topaz.fundtrackerapi.service;
 
+import com.pointwest.topaz.fundtrackerapi.dto.GeneratedWeeklyReport;
 import com.pointwest.topaz.fundtrackerapi.model.enums.ReportTriggerSource;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

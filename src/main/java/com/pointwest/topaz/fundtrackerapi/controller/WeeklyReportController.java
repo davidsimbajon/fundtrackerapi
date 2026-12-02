@@ -1,7 +1,7 @@
 package com.pointwest.topaz.fundtrackerapi.controller;
 
 import com.pointwest.topaz.fundtrackerapi.model.enums.ReportTriggerSource;
-import com.pointwest.topaz.fundtrackerapi.service.GeneratedWeeklyReport;
+import com.pointwest.topaz.fundtrackerapi.dto.GeneratedWeeklyReport;
 import com.pointwest.topaz.fundtrackerapi.service.WeeklyReportService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
